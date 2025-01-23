@@ -1,6 +1,13 @@
 {% extends 'base.html' %}
 {% load static %}
-
+{% block extrastyle %}
+    @media (max-width: 768px) {
+    .col-8 {
+        flex: 0 0 100%; /* Make it full width on mobile */
+        max-width: 100%;
+    }
+}
+{% endblock extrastyle %}
 {% block content %}
     <section class="hero text-center py-5" id="hero">
         <div class="container">
@@ -64,18 +71,18 @@
         </div>
     </section>
 
-    <section class="container py-5" style="height:50vh;">
+    <section class="container py-5">
         <h1 class="text-danger text-center">REVIEWS</h1>
         <div class="carousel">
             <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
-                {% for review in reviews %}
                     <div class="carousel-inner">
-                        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                        {% for review in reviews %}
+                        <div class= "carousel-item {% if forloop.first %}active{% endif %}" style="min-height: 150px;">
                             <h5 class="text-uppercase text-center"><b class="text-light-emphasis">{{ review.company }}</b></h5>
                             <p class="text-center">{{ review.text }} <b>- {{ review.representative }}</b></p>
                         </div>
+                        {% endfor %}
                     </div>
-                {% endfor %}
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
                     data-bs-slide="prev">
@@ -95,7 +102,7 @@
         <h1 class="text-uppercase  text-danger my-4">Connecting the region to the world</h1>
     </div>
     <div class="row"></div>
-<div class="col-8 mx-auto text-center pt-5">
+<div class="d-none d-md-block col-8 mx-auto text-center pt-2">
         <div class="ratio ratio-16x9">
             <iframe allowfullscreen
                     type="text/html"
@@ -104,4 +111,14 @@
             </iframe>
         </div>
 </div>
+    
+    <div class="d-md-none mx-auto text-center pt-2">
+        <div class="ratio ratio-16x9">
+            <iframe allowfullscreen
+                    type="text/html"
+                    src="about:blank"
+                    data-aid="VIDEO_IFRAME_RENDERED">
+            </iframe>
+        </div>
+    </div>
 {% endblock %}
