@@ -3,7 +3,7 @@
 from .base import *
 
 DEBUG = True
-SECRET_KEY = 'django-insecure-placeholder'
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
