@@ -5,12 +5,11 @@ from django.utils.timezone import now
 from django.views.generic import ListView
 
 from models.holidays.models import Holiday
-from models.reviews.models import Review
+from models.reviews.models import Review, get_reviews_under_length
+
 
 def home(request):
-    short_reviews = Review.objects.annotate(
-        review_length = Length('text')
-    ).filter(review_length__lte=30)
+    short_reviews = get_reviews_under_length(200, 5)
 
     return render(request, 'core/home.html', {'reviews':short_reviews})
 
@@ -20,7 +19,7 @@ def about(request):
 def services(request):
     return render(request, 'core/services.html')
 
-class info(ListView):
+class info_list(ListView):
     model = Holiday
     template_name='core/info.html'
     context_object_name='holidays'
