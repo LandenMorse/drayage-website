@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+     <section class="py-5" id="cargo-weight">
+        <h1 class="text-center"><span class="text-danger">Reviews</span></h1>
+        {% if reviews|length == 0 %}
+            <h3 class="text-center">No Reviews Available!</h3>
+        {% else %}
+            {% for holiday in reviews %}
+                <div class="container border-bottom border-danger rounded my-3 shadow">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h1 class="text-danger">{{ holiday.date|date:"l F d, Y"|upper }}</h1>
+                            {% if holiday.image %}
+                                <img class="img-fluid my-2" src="{{ holiday.image.url }}" alt="">
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <h1 class="fw-bold">{{ holiday.name }}</h1>
+                            <p><b>Acme Drayage Office</b> - {{ holiday.acme_drayage_hours }}</p>
+                            <br>
+                            <h4><u>Port of Oakland Terminals:</u></h4>
+                            <p><b>Everport</b> - {{ holiday.everport_hours }}</p>
+                            <p><b>Matson</b> - {{ holiday.matson_hours }}</p>
+                            <p><b>SSA</b> - {{ holiday.ssa_hours }}</p>
+                            <p><b>Trapac</b> - {{ holiday.trapac_hours }}</p>
+                            <p><b>BNSF_OIG</b> - {{ holiday.bnsf_hours }}</p>
+                            <p><b>UPRR</b> - {{ holiday.uprr_hours }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+
+            <div class="pagination container justify-content-center h2">
+        <span class="step-links">
+            {% if reviews.has_previous %}
+                <a href="?page=1">&laquo; first</a>
+                <a href="?page={{ reviews.previous_page_number }}">previous</a>
+            {% endif %}
+
+            <span class="current">
+                Page {{ reviews.number }} of {{ reviews.paginator.num_pages }}.
+            </span>
+
+            {% if reviews.has_next %}
+                <a href="?page={{ reviews.next_page_number }}">next</a>
+                <a href="?page={{ reviews.paginator.num_pages }}">last &raquo;</a>
+            {% endif %}
+        </span>
+            </div>
+        {% endif %}
+
+
+    </section>
+{% endblock %}

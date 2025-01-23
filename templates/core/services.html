@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <section class="mt-5 mb-3">
+        <div class="jumbotron text-center">
+            <h1 class="display-4">Our Services</h1>
+            <p class="lead">
+                Want more info on our services? Find out more about Acme Drayage below.
+            </p>
+            <hr class="my-4">
+        </div>
+        <div class="container my-5">
+            <div class="row align-items-start">
+                <div class="col-md-6">
+                    <div class="col-md-4 w-100">
+                        <div class="bg-dark btn-lg w-100 mb-3 text-white text-start rounded-3 p-3 shadow">
+                            <button class="btn w-100 dropdown-toggle text-white fw-bold fs-4 text-start border-0"
+                                    data-bs-toggle="collapse" data-bs-target="#description1" aria-expanded="false"
+                                    aria-controls="description1">
+                                What do we do?
+                            </button>
+                            <div class="collapse mt-2" id="description1">
+                                <p class="text mb-0">We specialize in providing reliable and efficient intermodal
+                                    drayage services tailored to meet the needs of businesses of all sizes, from small
+                                    startups to large-scale enterprises. Our commitment to excellence ensures seamless
+                                    transportation solutions that keep your supply chain moving smoothly</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 w-100">
+                        <div class="bg-dark btn-lg w-100 mb-3 text-white text-start rounded-3 p-3 shadow">
+                            <button class="btn w-100 dropdown-toggle text-white fw-bold fs-4 text-start border-0"
+                                    data-bs-toggle="collapse" data-bs-target="#description2" aria-expanded="false"
+                                    aria-controls="description2">
+                                Where do we do it?
+                            </button>
+                            <div class="collapse mt-2" id="description2">
+                                <p class="text mb-0">We currently handle import and export shipments between the port and the surrounding region. Our main office is in Anytown, with additional yards nearby.
+                                    <br><br>
+                                    Our location lets us serve local shippers and connect their products to global markets.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 w-100">
+                        <div class="bg-dark btn btn-lg w-100 mb-3 text-white text-start rounded-3 p-3 shadow">
+                            <button class="btn w-100 dropdown-toggle text-white fw-bold fs-4 text-start border-0"
+                                    data-bs-toggle="collapse" data-bs-target="#description3" aria-expanded="false"
+                                    aria-controls="description2">
+                                How do we do it?
+                            </button>
+                            <div class="collapse mt-2" id="description3">
+                                <p class="text mb-0">At Acme Drayage, we ensure seamless drayage with precision, speed,
+                                    and reliability. From port to final destination, our advanced tracking keeps you
+                                    informed, while our experienced team and modern fleet prioritize secure handling and
+                                    timely delivery. Trust us to make drayage effortless and dependable.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-6">
+                    
+                    <img src="{% static 'image/services3.jpg' %}" alt="Description" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

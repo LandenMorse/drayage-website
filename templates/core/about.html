@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <section class="mt-5 mb-3">
+
+        <div class="jumbotron text-center">
+            <h1 class="display-4">About Us</h1>
+                        <p class="lead">
+                Drayage you can rely on.
+            </p>
+            <hr class="my-4">
+        </div>
+
+        <div class="container my-5">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1>The <i class="text-danger">best service</i> provided by the <i class="text-danger">best team</i>.
+                        Find it at <i class="text-danger">Acme Drayage</i></h1>
+                    <p>
+                        Acme Drayage provides dependable intermodal drayage services.
+                    </p>
+                    <p>
+                        Moving ocean freight involves many parties and deadlines. We aim to keep that process simple for our customers. Our dispatchers coordinate each move from pickup to return. We value long-term working relationships. Service comes first. </p>
+                    Responsive customer service. Our team monitors every shipment. Each load is tracked online, with electronic proof of delivery. We notify customers when receiving windows or cutoff dates change.
+                    </p>
+                </div>
+                <div class="col-xl-6">
+                    <img src="{% static 'image/team_pic.webp' %}" alt="Description" class="img-fluid">
+                </div>
+            </div>
+        </div>
+        {#        <div class="container">#}
+        {#            <h3 class="text-uppercase text-danger mb-5">The best service, provided by the best team</h3>#}
+        {#            <div class="text-center mb-3">#}
+        {#                <img class="img-fluid" src="{% static 'image/team_pic.webp' %}" alt="">#}
+        {#            </div>#}
+        {#        </div>#}
+        {#        <div class="container">#}
+        {#            <div class="text-center">#}
+        {#            <p>Acme Drayage provides dependable intermodal drayage services.<br></p>#}
+        {#            <p>Moving ocean freight involves many parties and deadlines.  We aim to keep that process simple for our customers.  Our dispatchers coordinate each move from pickup to return.  We value long-term working relationships.  Service comes first. </p>#}
+        {#            <p>Responsive customer service.  Our team monitors every shipment.  Each load is tracked online, with electronic proof of delivery.  We notify customers when receiving windows or cutoff dates change.</p>#}
+        {#                </div>#}
+        {#            </div>#}
+    </section>
+{% endblock %}
