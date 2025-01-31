@@ -9,9 +9,7 @@ from models.reviews.models import Review, get_reviews_under_length
 
 
 def home(request):
-    short_reviews = get_reviews_under_length(200, 5)
-
-    return render(request, 'core/home.html', {'reviews':short_reviews})
+    return render(request, 'core/home.html' )
 
 def about(request):
     return render(request, 'core/about.html')
@@ -37,11 +35,19 @@ class info_list(ListView):
         context['holidays'] = page_obj
         return context
 
-class Reviews(ListView):
+class review_list(ListView):
     model = Review
     template_name='core/reviews.html'
     context_object_name='reviews'
-    paginate_by = 10
+    paginate_by = 4
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        paginator = Paginator(self.get_queryset(), self.paginate_by)
+        page_number = self.request.GET.get('page')
+        page_obj = paginator.get_page(page_number)
+        context['reviews'] = page_obj
+        return context
 
 def portal(request):
     return render(request, 'core/portal.html')

@@ -70,33 +70,7 @@
             </div>
         </div>
     </section>
-
-    <section class="container py-5">
-        <h1 class="text-danger text-center">REVIEWS</h1>
-        <div class="carousel">
-            <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
-                    <div class="carousel-inner">
-                        {% for review in reviews %}
-                        <div class= "carousel-item {% if forloop.first %}active{% endif %}" style="min-height: 150px;">
-                            <h5 class="text-uppercase text-center"><b class="text-light-emphasis">{{ review.company }}</b></h5>
-                            <p class="text-center">{{ review.text }} <b>- {{ review.representative }}</b></p>
-                        </div>
-                        {% endfor %}
-                    </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
-                    data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
-                    data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
-        </div>
-    </section>
-
+    
 
     <div class="container text-center pt-5">
         <h1 class="text-uppercase  text-danger my-4">Connecting the region to the world</h1>
@@ -111,7 +85,7 @@
             </iframe>
         </div>
 </div>
-    
+
     <div class="d-md-none mx-auto text-center pt-2">
         <div class="ratio ratio-16x9">
             <iframe allowfullscreen

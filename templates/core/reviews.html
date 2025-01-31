@@ -1,20 +1,38 @@
 {% extends 'base.html' %}
 
+{% block extrastyle %}
+    .card-text {
+    --line-clamp: 4;
+    -webkit-line-clamp: var(--line-clamp);ghg
+    }
+{% endblock %}
 {% block content %}
-     <section class="py-5" id="cargo-weight">
-        <h1 class="text-center"><span class="text-danger">Reviews</span></h1>
+    <section class="py-5 container" id="cargo-weight">
+        <h1 class="text-center mb-5"><span class="text-danger">Reviews</span></h1>
         {% if reviews|length == 0 %}
             <h3 class="text-center">No Reviews Available!</h3>
         {% else %}
-            {% for holiday in reviews %}
-        
-            {% endfor %}
-
-            <div class="pagination container justify-content-center h2">
+            <div class="row g-4 bg-dark">
+                    {% for review in reviews %}
+                        <div class="col col-md-3">
+                        <div class="card bg-dark h-100">
+                            <img class="card-img-top" src="{{ review.logo.url }}" alt="{{ review.company }} logo">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ review.company }}</h5>
+                                <p class="card-text">{{ review.text }}</p>
+                            </div>
+                            <div class="card-footer bg-dark">
+                                {{ review.representative }}
+                            </div>
+                        </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            <div class="pagination container justify-content-center mt-3 h2">
         <span class="step-links">
             {% if reviews.has_previous %}
-                <a href="?page=1">&laquo; first</a>
-                <a href="?page={{ reviews.previous_page_number }}">previous</a>
+                <a class="small link-danger" href="?page=1">&laquo; First</a>
+                <a class="link-danger" href="?page={{ reviews.previous_page_number }}">Previous</a>
             {% endif %}
 
             <span class="current">
@@ -22,13 +40,12 @@
             </span>
 
             {% if reviews.has_next %}
-                <a href="?page={{ reviews.next_page_number }}">next</a>
-                <a href="?page={{ reviews.paginator.num_pages }}">last &raquo;</a>
+                <a class="text-danger" href="?page={{ reviews.next_page_number }}">Next</a>
+                <a class="small text-danger" href="?page={{ reviews.paginator.num_pages }}">Last &raquo;</a>
             {% endif %}
         </span>
             </div>
         {% endif %}
-
-
     </section>
+    
 {% endblock %}
