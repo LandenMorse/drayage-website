@@ -151,13 +151,13 @@
             {% for holiday in holidays %}
                 <div class="container border-bottom border-danger rounded my-3 shadow">
                     <div class="row">
-                        <div class="col-md-4">
+                        <div class="col-md-12">
                             <h1 class="text-danger">{{ holiday.date|date:"l F d, Y"|upper }}</h1>
                             {% if holiday.image %}
                                 <img class="img-fluid my-2" src="{{ holiday.image.url }}" alt="">
                             {% endif %}
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <h1 class="fw-bold">{{ holiday.name }}</h1>
                             <p><b>Acme Drayage Office</b> - {{ holiday.acme_drayage_hours }}</p>
                             <br>

@@ -1,9 +1,10 @@
 # settings/production_pythonanywhere.py
 
 from .base import *
+import os
 
 DEBUG = False
-SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-placeholder')
 
 ALLOWED_HOSTS = ['example.pythonanywhere.com']
 
@@ -13,7 +14,7 @@ DATABASES = {
         'NAME': os.getenv('MYSQL_DB'),
         'USER': os.getenv('MYSQL_USER'),
         'PASSWORD': os.getenv('MYSQL_PASSWORD'),
-        'HOST': os.getenv('MYSQL_HOST', 'localhost'),
+        'HOST': os.getenv('MYSQL_HOST'),
         'PORT': os.getenv('MYSQL_PORT', '3306'),
     }
 }

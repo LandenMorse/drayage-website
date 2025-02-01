@@ -50,6 +50,8 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'acme_drayage.wsgi.application'
 
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "acme_drayage.settings.production_mysql")
+
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
