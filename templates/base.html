@@ -9,6 +9,10 @@
     <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" crossorigin="anonymous"></script>
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+<script src="https://momentjs.com/downloads/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bs5-lightbox@1.8.3/dist/index.bundle.min.js"></script>
 </head>
 
 <style>
@@ -56,12 +60,16 @@
 
     .truck { 
         width: 200px; /* size of the truck */
-        height: 50px; /* height of the truck */
-        background-image: url('{% static 'image/truck.png' %}'); /* replace with your truck image */
+        height: 45px; /* height of the truck */
+        background-image: url('{% static 'image/new_truck.png' %}'); /* replace with your truck image */
         background-size: cover;
         position: absolute;
-        bottom: 0;
-        animation: drive 8s linear infinite;
+        bottom: auto;
+        animation: drive 8s linear;
+    }
+    
+    .animationEnd {
+        opacity: 0;
     }
     
     @media (max-width: 768px) {
@@ -69,15 +77,10 @@
             max-width: 90%; /* On smaller screens, make the iframe take up more width */
         }
     }
-
-    @keyframes scroll-left {
-to {
-    transform: translateX(-100%);
-}
-}
+    
     @keyframes drive {
         0% {
-            left: -110px; /* start off-screen on the left */
+            left: -150px; /* start off-screen on the left */
         }
         100% {
             left: 100%; /* move off-screen to the right */
@@ -108,6 +111,10 @@ to {
                        href="{% url 'about' %}">ABOUT US</a></h4>
             </li>
             <li class="nav-item mx-2">
+                <h4><a class="nav-link fw-light {% if request.path == '/reviews/' %}active{% endif %}"
+                       href="{% url 'reviews' %}">REVIEWS</a></h4>
+            </li>
+            <li class="nav-item mx-2">
                 <h4><a class="nav-link fw-light {% if request.path == '/services/' %}active{% endif %}"
                        href="{% url 'services' %}">SERVICES</a></h4>
             </li>
@@ -119,19 +126,15 @@ to {
                 <h4><a class="nav-link fw-light {% if request.path == '/portal/' %}active{% endif %}"
                        href="{% url 'portal' %}">CUSTOMER PORTAL</a></h4>
             </li>
-                        <li class="nav-item mx-2">
-                <h4><a class="nav-link fw-light {% if request.path == '/reviews/' %}active{% endif %}"
-                       href="{% url 'reviews' %}">REVIEWS</a></h4>
-            </li>
+
         </ul>
     </div>
 </nav>
 
-
-<div class="bar bg-danger">
-    <div class="truck">
-
+<div class="bar d-flex align-items-center justify-content-center bg-danger">
+    <div class="truck" id="truck">
     </div>
+    <span id="headerContainer" class="m-0 text-nowrap text-uppercase" style="font-size:clamp(2px, 3vw, 32px)"></span>
 </div>
 
 <main class="mb-5">
@@ -156,21 +159,27 @@ to {
             <a href="https://www.facebook.com/acmedrayage/" class="text-light mx-2">
                 <i class="fa-brands fa-facebook text-danger" style="font-size: 1.5rem;"></i>
             </a>
-            <a href="https://www.x.com/acmedrayage" class="text-light mx-2">
-                <i class="fa-brands fa-x-twitter text-danger" style="font-size: 1.5rem;"></i>
+            <a href="https://www.instagram.com/acmedrayage" class="text-light mx-2">
+                <i class="fa-brands fa-instagram text-danger" style="font-size: 1.5rem;"></i>
             </a>
         </div>
 
         <!-- Company Name -->
-        <p class="my-3 text-muted">ACME DRAYAGE, LLC</p>
-
+        <div class="my-3 text-muted lh-1">
+            <p>ACME DRAYAGE, LLC</p>
+            <p>123 EXAMPLE ST</p>
+            <p>ANYTOWN, CA 90000</p>
+            <p>(555) 555-0100</p>
+        </div>
         <!-- Navigation Links -->
         <nav class="d-flex flex-wrap justify-content-center mb-4">
-            <a href="#" class="text-danger mx-2 mb-2">About Us</a>
-            <a href="#" class="text-danger mx-2 mb-2">Services</a>
-            <a href="#" class="text-danger mx-2 mb-2">Links</a>
-            <a href="#" class="text-danger mx-2 mb-2">Customer Portal</a>
-            <a href="tel:5555550100" class="text-danger mx-2 mb-2">Contact (555) 555-0100</a>
+            <a href="{% url 'home' %}" class="text-danger text-decoration-none mx-2 mb-2">Home</a>
+            <a href="{% url 'about' %}" class="text-danger text-decoration-none mx-2 mb-2">About Us</a>
+            <a href="{% url  'services'%}" class="text-danger text-decoration-none mx-2 mb-2">Services</a>
+            <a href="{% url 'info' %}" class="text-danger text-decoration-none mx-2 mb-2">Useful Info</a>
+            <a href="{% url 'portal' %}" class="text-danger text-decoration-none mx-2 mb-2">Customer Portal</a>
+            <a href="{% url 'reviews' %}" class="text-danger text-decoration-none mx-2 mb-2">Reviews</a>
+            <a href="tel:5555550100" class="text-danger text-decoration-none mx-2 mb-2">Contact Us</a>
         </nav>
 
         <hr>
@@ -179,10 +188,6 @@ to {
     </div>
 </footer>
 
-
-<!-- Bootstrap JS (includes Popper.js) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
-        crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bs5-lightbox@1.8.3/dist/index.bundle.min.js"></script>
+<script src="{% static 'js/truck_animation.js' %}"></script>
 </body>
 </html>
