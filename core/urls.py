@@ -9,4 +9,5 @@ urlpatterns = [
     path('info/', views.info, name='info'),
     path('portal/', views.portal, name='portal'),
     path('reviews/', views.review_list.as_view(), name='reviews'),
+    path('contact/', views.contact_us, name='contact'),
 ]

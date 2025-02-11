@@ -3,7 +3,7 @@
 from .base import *
 
 DEBUG = True
-SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
+SECRET_KEY = 'django-insecure-placeholder'
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
@@ -20,3 +20,5 @@ STATICFILES_DIRS = (BASE_DIR / 'static',)
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
