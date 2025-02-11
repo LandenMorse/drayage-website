@@ -1,0 +1,8 @@
+New Contact Form Submission
+Name: {{ name }}
+Email: {{ email }}
+Phone Number: {{ phone_number }}
+
+Message: {{ message }}
+
+This message was automatically sent by the Acme Drayage website.

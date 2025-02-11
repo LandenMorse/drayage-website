@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends '../base.html' %}
 
 {% block extrastyle %}
     .card-text {
@@ -7,8 +7,13 @@
     }
 {% endblock %}
 {% block content %}
+        <section class="mt-5 mb-3">
+        <div class="jumbotron text-center">
+            <h1 class="display-4 text-uppercase">Reviews</h1>
+            <hr class="my-4">
+        </div>
+    </section>
     <section class="py-5 container" id="cargo-weight">
-        <h1 class="text-center mb-5"><span class="text-danger">Reviews</span></h1>
         {% if reviews|length == 0 %}
             <h3 class="text-center">No Reviews Available!</h3>
         {% else %}
@@ -18,7 +23,7 @@
                         <div class="card bg-dark h-100">
                             <img class="card-img-top" src="{{ review.logo.url }}" alt="{{ review.company }} logo">
                             <div class="card-body">
-                                <h5 class="card-title">{{ review.company }}</h5>
+                                <h5 class="card-title text-danger">{{ review.company }}</h5>
                                 <p class="card-text">{{ review.text }}</p>
                             </div>
                             <div class="card-footer bg-dark">

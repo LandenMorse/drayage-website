@@ -5,15 +5,14 @@
 
     <section class="mt-5 mb-3">
         <div class="jumbotron text-center">
-            <h1 class="display-4">Useful Info & Links</h1>
-            <p class="lead">Here you can find all the information your business needs to succeed with Acme Drayage.</p>
+            <h1 class="display-4 text-uppercase">Useful Info & Links</h1>
             <hr class="my-4">
         </div>
     </section>
 
     <section id="industry">
         <div class="container">
-            <h1 class="text-center fw-bold">Industry <span class="text-danger">Links</span></h1>
+            <h1 class="text-center text-danger fw-bold">Industry Links</h1>
             <div class="row">
                 <div class="col-md-4">
                     <div class="bg-dark btn-lg mb-3 text-white text-start rounded-3 p-3 shadow">
@@ -120,19 +119,16 @@
 
     <section class="py-5" id="cargo-weight">
         <div class="container">
-            <h1 class="text-center fw-bold"><span class="text-danger">Cargo Weight</span> and <span class="text-danger">Container Measurements</span>
-            </h1>
-            <div class="row">
-                <div class="col-md-6">
-                    <button class="btn btn-dark p-5 w-100 text-white fw-bold fs-4 text-start border-0 my-2"
-                            onclick="window.location.href='{% static 'files/Cargo Weights 2024-10-10.pdf' %}'">
-                        <span class="text-start">Cargo Weights (pdf)</span>
-                        <span class="text-end"><i class="fa-solid fa-download"></i></span>
+            <h1 class="text-center text-danger fw-bold">Cargo Weight and Container Dimensions</h1>
+            <div class="row align-items-center">
+                <div class="col-md-6 text-md-end text-center">
+                    <button class="btn btn-dark w-75 text-white fw-bold fs-4 border-0 my-2"
+                            onclick="window.location.href='{% static 'files/Container Dimensions 2024-10-10.pdf' %}'">
+                         <img src="{% static "image/info/Container Dimensions.jpg" %}" class="img-fluid" alt="Cargo Weight">
                     </button>
-                    <button class="btn btn-dark p-5 w-100 text-white fw-bold fs-4 text-start border-0 my-2"
+                    <button class="btn w-75 h-auto fw-bold my-2"
                             onclick="window.location.href='{% static 'files/Cargo Weights 2024-10-10.pdf' %}'">
-                        <span class="text-start">Cargo Weights (pdf)</span>
-                        <span class="text-end"><i class="fa-solid fa-download"></i></span>
+                        <img src="{% static "image/info/Cargo Weight.jpg" %}" class="img-fluid" alt="Cargo Weight">
                     </button>
                 </div>
                 <div class="col-md-6">
@@ -143,53 +139,14 @@
         </div>
     </section>
 
-    <section class="py-5" id="cargo-weight">
-        <h1 class="text-center"><span class="text-danger">Holiday</span> List</h1>
-        {% if holidays|length == 0 %}
-            <h3 class="text-center">No Upcoming Holidays</h3>
-        {% else %}
-            {% for holiday in holidays %}
-                <div class="container border-bottom border-danger rounded my-3 shadow">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h1 class="text-danger">{{ holiday.date|date:"l F d, Y"|upper }}</h1>
-                            {% if holiday.image %}
-                                <img class="img-fluid my-2" src="{{ holiday.image.url }}" alt="">
-                            {% endif %}
-                        </div>
-                        <div class="col-md-12">
-                            <h1 class="fw-bold">{{ holiday.name }}</h1>
-                            <p><b>Acme Drayage Office</b> - {{ holiday.acme_drayage_hours }}</p>
-                            <br>
-                            <h4><u>Port of Oakland Terminals:</u></h4>
-                            <p><b>Everport</b> - {{ holiday.everport_hours }}</p>
-                            <p><b>Matson</b> - {{ holiday.matson_hours }}</p>
-                            <p><b>SSA</b> - {{ holiday.ssa_hours }}</p>
-                            <p><b>Trapac</b> - {{ holiday.trapac_hours }}</p>
-                            <p><b>BNSF_OIG</b> - {{ holiday.bnsf_hours }}</p>
-                            <p><b>UPRR</b> - {{ holiday.uprr_hours }}</p>
-                        </div>
-                    </div>
-                </div>
-            {% endfor %}
+    <section class="py-5" id="holidays">
+        <h1 class="text-center text-danger">Holiday List</h1>
 
-            <div class="pagination container justify-content-center h2">
-        <span class="step-links">
-            {% if holidays.has_previous %}
-                <a href="?page=1">&laquo; first</a>
-                <a href="?page={{ holidays.previous_page_number }}">previous</a>
-            {% endif %}
+        <div class="d-flex flex-wrap justify-content-center" id="month-selector"> </div>
+        <div class="container" id="holiday-container">
 
-            <span class="current">
-                Page {{ holidays.number }} of {{ holidays.paginator.num_pages }}.
-            </span>
-
-            {% if holidays.has_next %}
-                <a href="?page={{ holidays.next_page_number }}">next</a>
-                <a href="?page={{ holidays.paginator.num_pages }}">last &raquo;</a>
-            {% endif %}
-        </span>
-            </div>
-        {% endif %}
+        </div>
     </section>
+
+    <script src="{% static 'js/holidays.js' %}"></script>
 {% endblock %}

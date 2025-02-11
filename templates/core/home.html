@@ -11,72 +11,32 @@
 {% block content %}
     <section class="hero text-center py-5" id="hero">
         <div class="container">
-            <h1 class="display-4">Welcome to Acme Drayage</h1>
-            <p class="lead">Your reliable partner for drayage services</p>
-            <a href="#" class="btn btn-danger btn-lg">Our Services</a>
+            <h1 class="display-4 text-uppercase">Welcome to Acme Drayage</h1>
+            <a href="{% url 'services' %}" class="btn btn-danger btn-lg m-3">Our Services</a>
         </div>
     </section>
 
 
     <section class="features py-5" id="features">
         <div class="container">
-            <div class="text-center">
-                <h1 class="text-uppercase my-2 text-danger">Acme Drayage has...</h1>
-            </div>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="bg-dark btn-lg w-100 mb-3 text-white text-start rounded-3 p-3 shadow">
-                        <button class="btn w-100 dropdown-toggle text-white text-start border-0"
-                                data-bs-toggle="collapse" data-bs-target="#description1" aria-expanded="false"
-                                aria-controls="description1">
-                            Customer Service
-                        </button>
-                        <div class="collapse mt-2" id="description1">
-                            <p class="text mb-0">Our team provides exceptional customer support to assist you at any
-                                time.</p>
-                        </div>
-                    </div>
+                <div class="text-start">
+                    <h4>Acme Drayage provides dependable intermodal drayage services.</h4>
+                    <p>Moving ocean freight involves many parties and deadlines.  We aim to keep that process simple for our customers.  Our dispatchers coordinate each move from pickup to return.  We value long-term working relationships.  Service comes first.</p>
                 </div>
-
-
-                <div class="col-md-4">
-                    <div class="bg-dark btn-lg w-100 mb-3 text-white text-start rounded-3 p-3 shadow">
-                        <button class="btn w-100 dropdown-toggle text-white text-start border-0"
-                                data-bs-toggle="collapse" data-bs-target="#description2" aria-expanded="false"
-                                aria-controls="description2">
-                            Customer Relationships
-                        </button>
-                        <div class="collapse mt-2" id="description2">
-                            <p class="text mb-0">We build strong relationships with our customers to ensure
-                                satisfaction.</p>
-                        </div>
-                    </div>
+                <br>
+                <div class="text-start">
+                    <h4>Responsive customer service.</h4>
+                    <p>Our team monitors every shipment. Each load is tracked online, with electronic proof of delivery. We notify customers when receiving windows or cutoff dates change.</p>
+                    <p>We hold our drivers and partner carriers to high standards. Safety and professionalism guide every delivery.</p>
                 </div>
-
-
-                <div class="col-md-4">
-                    <div class="bg-dark btn-lg w-100 mb-3 text-white text-start rounded-3 p-3 shadow">
-                        <button class="btn w-100 dropdown-toggle text-white text-start border-0"
-                                data-bs-toggle="collapse" data-bs-target="#description3" aria-expanded="false"
-                                aria-controls="description3">
-                            Reliable Scheduling
-                        </button>
-                        <div class="collapse mt-2" id="description3">
-                            <p class="text mb-0">We offer reliable scheduling to meet all of your transportation
-                                needs.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            
+            <h1 class="text-center text-danger">Drayage you can rely on.</h1>
         </div>
     </section>
     
-
-    <div class="container text-center pt-5">
-        <h1 class="text-uppercase  text-danger my-4">Connecting the region to the world</h1>
-    </div>
+    
     <div class="row"></div>
-<div class="d-none d-md-block col-8 mx-auto text-center pt-2">
+<div class="d-none d-md-block col-8 mx-auto text-center">
         <div class="ratio ratio-16x9">
             <iframe allowfullscreen
                     type="text/html"
