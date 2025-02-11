@@ -120,17 +120,15 @@
     <section class="py-5" id="cargo-weight">
         <div class="container">
             <h1 class="text-center text-danger fw-bold">Cargo Weight and Container Dimensions</h1>
-            <div class="row">
-                <div class="col-md-6">
-                    <button class="btn btn-dark p-5 w-100 text-white fw-bold fs-4 text-start border-0 my-2"
-                            onclick="window.location.href='{% static 'files/Cargo Weights 2024-10-10.pdf' %}'">
-                        <span class="text-start">Cargo Weights (pdf)</span>
-                        <span class="text-end"><i class="fa-solid fa-download"></i></span>
+            <div class="row align-items-center">
+                <div class="col-md-6 text-md-end text-center">
+                    <button class="btn btn-dark w-75 text-white fw-bold fs-4 border-0 my-2"
+                            onclick="window.location.href='{% static 'files/Container Dimensions 2024-10-10.pdf' %}'">
+                         <img src="{% static "image/info/Container Dimensions.jpg" %}" class="img-fluid" alt="Cargo Weight">
                     </button>
-                    <button class="btn btn-dark p-5 w-100 text-white fw-bold fs-4 text-start border-0 my-2"
+                    <button class="btn w-75 h-auto fw-bold my-2"
                             onclick="window.location.href='{% static 'files/Cargo Weights 2024-10-10.pdf' %}'">
-                        <span class="text-start">Cargo Weights (pdf)</span>
-                        <span class="text-end"><i class="fa-solid fa-download"></i></span>
+                        <img src="{% static "image/info/Cargo Weight.jpg" %}" class="img-fluid" alt="Cargo Weight">
                     </button>
                 </div>
                 <div class="col-md-6">
@@ -143,12 +141,12 @@
 
     <section class="py-5" id="holidays">
         <h1 class="text-center text-danger">Holiday List</h1>
-    
+
         <div class="d-flex flex-wrap justify-content-center" id="month-selector"> </div>
-        <div id="holiday-container">
-            
+        <div class="container" id="holiday-container">
+
         </div>
     </section>
-    
+
     <script src="{% static 'js/holidays.js' %}"></script>
 {% endblock %}
