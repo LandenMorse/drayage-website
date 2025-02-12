@@ -15,7 +15,7 @@ class EmailForm(forms.Form):
     email = forms.EmailField(label='Email', max_length=100, widget=forms.TextInput(attrs={'class': 'form-control'}))
     phone_number=forms.CharField(label='Phone Number', widget=forms.TextInput(attrs={'class': 'form-control'}))
     message = forms.CharField(label='Message', widget=forms.Textarea(attrs={'class': 'form-control'}))
-    recaptcha = ReCaptchaField(widget=ReCaptchaV2Checkbox())
+    recaptcha = ReCaptchaField(label='', widget=ReCaptchaV2Checkbox())
     if getattr(settings, 'DEBUG', False):
         recaptcha.clean = lambda x: x[0]
     def clean_phone_number(self):
@@ -28,13 +28,3 @@ class EmailForm(forms.Form):
         else:
             raise forms.ValidationError(phone_number)
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.helper = FormHelper()
-        self.helper.layout = Layout(
-     FloatingField("name"),
-            FloatingField("email"),
-            FloatingField("phone_number"),
-            FloatingField("message"),
-            Submit('submit', 'Submit', css_class='btn btn-danger'),
-        )
