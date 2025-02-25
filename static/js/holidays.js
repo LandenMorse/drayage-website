@@ -9,7 +9,7 @@ async function generate_holiday_div(month, year, container) {
         const data = await get_holidays_from_month(month, year);
         container.empty();
         if (data.length === 0) {
-            container.append('<h3>No holidays found.</h3>')
+            container.append(`<h3>No upcoming holidays in ${getMonthName(month)}.</h3>`)
         } else {
             data.forEach(holiday => {
                 generate_holiday_element(container, holiday);
@@ -68,9 +68,6 @@ async function get_holidays_from_month(month, year) {
 current_month = parseInt(moment().format("MM"));
 current_year = moment().format("YYYY");
 months = generate_month_list(current_month);
-months.forEach(month => {
-    console.log(month);
-})
 let container=$( "#holiday-container" );
 
 $(document).ready(async function () {
