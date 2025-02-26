@@ -83,7 +83,7 @@
                 </div>
 
                 <div class="col-md-4">
-                    <div class="bg-dark btn btn-lg mb-3 text-white text-start rounded-3 p-3 shadow">
+                    <div class="bg-dark btn-lg mb-3 text-white text-start rounded-3 p-3 shadow">
                         <button class="btn dropdown-toggle  text-white fw-bold fs-4 text-start border-0"
                                 data-bs-toggle="collapse" data-bs-target="#description3" aria-expanded="false"
                                 aria-controls="description2">
@@ -120,22 +120,21 @@
     <section class="py-5" id="cargo-weight">
         <div class="container">
             <h1 class="text-center text-danger fw-bold">Cargo Weight and Container Dimensions</h1>
-            <div class="row align-items-center">
-                <div class="col-md-6 text-center">
-                    <button class="btn btn-dark w-75 text-white fw-bold fs-4 border-0 my-2"
+                <div class="text-center">
+                    <div class="row">
+                        <div class="col-md-6">
+                    <button class="btn w-75 text-white fw-bold fs-4 border-0 my-2"
                             onclick="window.location.href='{% static 'files/Container Dimensions 2024-10-10.pdf' %}'">
                          <img src="{% static "image/info/Container Dimensions.jpg" %}" class="img-fluid" alt="Cargo Weight">
                     </button>
+                            </div>
+                        <div class="col-md-6">
                     <button class="btn w-75 h-auto fw-bold my-2"
                             onclick="window.location.href='{% static 'files/Cargo Weights 2024-10-10.pdf' %}'">
                         <img src="{% static "image/info/Cargo Weight.jpg" %}" class="img-fluid" alt="Cargo Weight">
                     </button>
+                            </div>
                 </div>
-                <div class="col-md-6">
-                    <img class="img-fluid my-2" src="{% static 'image/container2.jpg' %}">
-                </div>
-            </div>
-
         </div>
     </section>
 
