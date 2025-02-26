@@ -9,7 +9,11 @@ async function generate_holiday_div(month, year, container) {
         const data = await get_holidays_from_month(month, year);
         container.empty();
         if (data.length === 0) {
-            container.append(`<h3>No upcoming holidays in ${getMonthName(month)}.</h3>`)
+            container.append($(`
+<div class="d-flex justify-content-center align-items-center border-bottom border-danger rounded my-3 shadow" style="height: 25vh;">
+    <h3>No upcoming holidays in ${getMonthName(month)}.</h3>
+</div>
+`))
         } else {
             data.forEach(holiday => {
                 generate_holiday_element(container, holiday);
@@ -22,16 +26,16 @@ function generate_holiday_element(container, holiday) {
             <div class="row">
                 <div class="col-md-8">
                     <h3 class="text-danger">${moment(holiday.date).format("dddd MMMM D, YYYY").toUpperCase()}</h3>
-                    <h3 class="fw-bold">${holiday.name}</h3>
+                    <h3 class="fw-bold text-uppercase">${holiday.name}</h3>
                     <p><b>Acme Drayage Office</b> - ${holiday.acme_drayage_hours}</p>
                     <br>
-                    <div style="line-height: 1em;">
+                    <div style="line-height: 0.5em;">
                         <h4><u>Port of Oakland Terminals:</u></h4>
                         <p><b>Everport</b> - ${holiday.everport_hours}</p>
                         <p><b>Matson</b> - ${holiday.matson_hours}</p>
                         <p><b>SSA</b> - ${holiday.ssa_hours}</p>
                         <p><b>Trapac</b> - ${holiday.trapac_hours}</p>
-                        <p><b>BNSF_OIG</b> - ${holiday.bnsf_hours}</p>
+                        <p><b>BNSF OIG</b> - ${holiday.bnsf_hours}</p>
                         <p><b>UPRR</b> - ${holiday.uprr_hours}</p>
                     </div>
                 </div>
