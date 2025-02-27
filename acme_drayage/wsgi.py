@@ -11,9 +11,7 @@ import os
 
 from django.core.wsgi import get_wsgi_application
 
-from dotenv import load_dotenv
 
-project_folder = os.path.expanduser('/home/acme-drayage')
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'acme_drayage.settings.production')
 
 application = get_wsgi_application()
