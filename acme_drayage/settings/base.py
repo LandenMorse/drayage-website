@@ -2,7 +2,9 @@
 
 from pathlib import Path
 import os
+from dotenv import load_dotenv
 
+load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 INSTALLED_APPS = [
@@ -55,7 +57,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'acme_drayage.wsgi.application'
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "acme_drayage.settings.production_mysql")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "acme_drayage.settings.production")
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
