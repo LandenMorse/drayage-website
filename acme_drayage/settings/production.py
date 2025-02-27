@@ -2,9 +2,10 @@
 
 from .base import *
 import os
+from django.core.management.utils import get_random_secret_key
 
 DEBUG = True
-SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-placeholder')
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', get_random_secret_key())
 
 ALLOWED_HOSTS = [os.getenv('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost').split(",")]
 
