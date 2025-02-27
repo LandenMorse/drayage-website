@@ -1,10 +1,8 @@
 # settings/base.py
 
 from pathlib import Path
-from dotenv import load_dotenv
 import os
-
-load_dotenv()
+import sys
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
