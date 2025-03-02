@@ -4,8 +4,9 @@ from .base import *
 
 DEBUG = True
 SECRET_KEY = 'django-insecure-placeholder'
+ROBOTS_TXT = os.path.join(BASE_DIR, 'static/seo/robots.txt')
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'example.com', 'www.example.com']
 
 DATABASES = {
     'default': {
