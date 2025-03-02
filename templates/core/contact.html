@@ -2,6 +2,10 @@
 {% load crispy_forms_tags %}
 {% crispy email_form email_form.helper %}
 
+{% block title %}Contact Us{% endblock %}
+{% block meta_description %}Contact us at Acme Drayage, the best in the intermodal drayage industry.{% endblock %}
+{% block meta_title %}Acme Drayage | Contact Us{% endblock %} 
+
 {% block extrastyle %}
     .form-control {
         background-color: gray;
