@@ -40,39 +40,6 @@ class review_list(ListView):
         return context
 
 def contact_us(request):
-    if request.method == 'POST':
-        form = EmailForm(request.POST)
-        if form.is_valid():
-            name = form.cleaned_data.get('name')
-            email = form.cleaned_data.get('email')
-            phone_number = form.cleaned_data.get('phone_number')
-            message = form.cleaned_data.get('message')
-
-            html_content = render_to_string('emails/contact.html', {
-                'name': name,
-                'email': email,
-                'phone_number': phone_number,
-                'message': message,
-            })
-
-            text_content = render_to_string('emails/contact.txt', {
-                'name': name,
-                'email': email,
-                'phone_number': phone_number,
-                'message': message,
-            })
-
-            email_message = EmailMultiAlternatives(
-                subject=f"New Contact Form Submission: {name}",
-                body = text_content,
-                from_email=settings.EMAIL_HOST_USER,
-                to=['sushishark00@outlook.com']
-            )
-            email_message.attach_alternative(html_content, 'text/html')
-            email_message.send()
-
-            return redirect('home')
-        return redirect('home')
-    return render(request, 'core/contact.html', context={'form': EmailForm()})
+    return render(request, 'core/contact.html')
 def portal(request):
     return render(request, 'core/portal.html')
