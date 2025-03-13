@@ -1,4 +1,3 @@
-from django.core.mail import EmailMultiAlternatives
 from django.core.paginator import Paginator
 from django.http import JsonResponse
 from django.shortcuts import render, redirect
@@ -6,7 +5,6 @@ from django.template.loader import render_to_string
 from django.views.generic import ListView
 
 from django.conf import settings
-from email_sending.forms import EmailForm
 from models.reviews.models import Review
 
 
