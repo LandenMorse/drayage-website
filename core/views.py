@@ -1,7 +1,7 @@
 from django.core.mail import EmailMultiAlternatives
 from django.core.paginator import Paginator
 from django.http import JsonResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.template.loader import render_to_string
 from django.views.generic import ListView
 
@@ -71,8 +71,8 @@ def contact_us(request):
             email_message.attach_alternative(html_content, 'text/html')
             email_message.send()
 
-            return JsonResponse({"message" : "Success"}, status=200)
-        return JsonResponse({"form": form.errors}, status=400)
+            return redirect('home')
+        return redirect('home')
     return render(request, 'core/contact.html', context={'form': EmailForm()})
 def portal(request):
     return render(request, 'core/portal.html')
