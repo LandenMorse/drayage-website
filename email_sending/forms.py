@@ -15,9 +15,9 @@ class EmailForm(forms.Form):
     email = forms.EmailField(label='Email', max_length=100, widget=forms.TextInput(attrs={'class': 'form-control'}))
     phone_number=forms.CharField(label='Phone Number', widget=forms.TextInput(attrs={'class': 'form-control'}))
     message = forms.CharField(label='Message', widget=forms.Textarea(attrs={'class': 'form-control'}))
-    recaptcha = ReCaptchaField(label='', widget=ReCaptchaV2Checkbox())
-    if getattr(settings, 'DEBUG', False):
-        recaptcha.clean = lambda x: x[0]
+    # recaptcha = ReCaptchaField(label='', widget=ReCaptchaV2Checkbox())
+    # if getattr(settings, 'DEBUG', False):
+    #     recaptcha.clean = lambda x: x[0]
     def clean_phone_number(self):
         phone_number = self.cleaned_data['phone_number']
 
