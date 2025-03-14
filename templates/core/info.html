@@ -3,7 +3,7 @@
 
 {% block title %}Info{% endblock %}
 {% block meta_description %}Acme Drayage provides dependable intermodal drayage services. Learn important industry info here.{% endblock %}
-{% block meta_title %}Acme Drayage | About Us{% endblock %} 
+{% block meta_title %}Acme Drayage | About Us{% endblock %}
 
 {% block content %}
     <section class="mt-5 mb-3">
@@ -58,27 +58,36 @@
                         </button>
                         <div class="collapse mt-2" id="description2">
                             <p class="text text-danger mb-0">
-                                <a href="https://www.anl.com.au/" class="link-danger">ANL Line</a><br>
-                                <a href="https://www.apl.com" class="link-danger">APL - American President Line</a><br>
-                                <a href="https://www.cma-cgm.com" class="link-danger">CMA-CGM</a><br>
-                                <a href="https://www.evergreen-shipping.us" class="link-danger">Evergreen</a><br>
-                                <a href="https://www.hmm21.com" class="link-danger">Hyundai</a><br>
-                                <a href="https://www.hapag-lloyd.com" class="link-danger">Hapag Lloyd</a><br>
-                                <a href="https://www.maersk.com" class="link-danger">Maersk</a><br>
-                                <a href="https://www.matson.com" class="link-danger">Matson</a><br>
-                                <a href="https://www.msc.com/usa" class="link-danger">MSC - Mediterranean Shipping
-                                    Company</a><br>
-                                <a href="https://www.one-line.com" class="link-danger">ONE - Ocean Network
-                                    Express</a><br>
-                                <a href="https://www.oocl.com" class="link-danger">OOCL - Orient Overseas Container
+                                <a href="https://www.anl.com.au/" class="link-danger" target="_blank" rel="noopener">ANL
                                     Line</a><br>
-                                <a href="https://www.pilship.com" class="link-danger">PIL - Pacific International
+                                <a href="https://www.apl.com" class="link-danger" target="_blank" rel="noopener">APL -
+                                    American President Line</a><br>
+                                <a href="https://www.cma-cgm.com" class="link-danger" target="_blank" rel="noopener">CMA-CGM</a><br>
+                                <a href="https://www.evergreen-shipping.us" class="link-danger" target="_blank"
+                                   rel="noopener">Evergreen</a><br>
+                                <a href="https://www.hmm21.com" class="link-danger" target="_blank" rel="noopener">Hyundai</a><br>
+                                <a href="https://www.hapag-lloyd.com" class="link-danger" target="_blank"
+                                   rel="noopener">Hapag Lloyd</a><br>
+                                <a href="https://www.maersk.com" class="link-danger" target="_blank" rel="noopener">Maersk</a><br>
+                                <a href="https://www.matson.com" class="link-danger" target="_blank" rel="noopener">Matson</a><br>
+                                <a href="https://www.msc.com/usa" class="link-danger" target="_blank" rel="noopener">MSC
+                                    - Mediterranean Shipping Company</a><br>
+                                <a href="https://www.one-line.com" class="link-danger" target="_blank" rel="noopener">ONE
+                                    - Ocean Network Express</a><br>
+                                <a href="https://www.oocl.com" class="link-danger" target="_blank" rel="noopener">OOCL -
+                                    Orient Overseas Container Line</a><br>
+                                <a href="https://www.pilship.com" class="link-danger" target="_blank" rel="noopener">PIL
+                                    - Pacific International Lines</a><br>
+                                <a href="https://www.pashahawaii.com" class="link-danger" target="_blank"
+                                   rel="noopener">Pasha Hawaii</a><br>
+                                <a href="https://www.sealandmaersk.com" class="link-danger" target="_blank"
+                                   rel="noopener">Sealand</a><br>
+                                <a href="https://www.hamburgsud.com" class="link-danger" target="_blank" rel="noopener">Hamburg
+                                    Sud</a><br>
+                                <a href="https://www.yangming.com/" class="link-danger" target="_blank" rel="noopener">Yang
+                                    Ming Lines</a><br>
+                                <a href="https://www.zim.com/" class="link-danger" target="_blank" rel="noopener">ZIM
                                     Lines</a><br>
-                                <a href="https://www.pashahawaii.com" class="link-danger">Pasha Hawaii</a><br>
-                                <a href="https://www.sealandmaersk.com" class="link-danger">Sealand</a><br>
-                                <a href="https://www.hamburgsud.com" class="link-danger">Hamburg Sud</a><br>
-                                <a href="https://www.yangming.com/" class="link-danger">Yang Ming Lines</a><br>
-                                <a href="https://www.zim.com/" class="link-danger">ZIM Lines</a><br>
 
                             </p>
                         </div>
@@ -123,28 +132,29 @@
     <section class="py-5" id="cargo-weight">
         <div class="container">
             <h1 class="text-center text-danger fw-bold">Cargo Weight and Container Dimensions</h1>
-                <div class="text-center">
-                    <div class="row">
-                        <div class="col-md-6">
-                    <button class="btn w-75 text-white fw-bold fs-4 border-0 my-2"
-                            onclick="window.location.href='{% static 'files/Container Dimensions 2024-10-14.pdf' %}'">
-                         <img src="{% static "image/info/Container Dimensions.jpg" %}" class="img-fluid" alt="Cargo Weight">
-                    </button>
-                            </div>
-                        <div class="col-md-6">
-                    <button class="btn w-75 h-auto fw-bold my-2"
-                            onclick="window.location.href='{% static 'files/Cargo Weights 2024-10-10.pdf' %}'">
-                        <img src="{% static "image/info/Cargo Weight.jpg" %}" class="img-fluid" alt="Cargo Weight">
-                    </button>
-                            </div>
+            <div class="text-center">
+                <div class="row">
+                    <div class="col-md-6">
+                        <button class="btn w-75 text-white fw-bold fs-4 border-0 my-2"
+                                onclick="window.location.href='{% static 'files/Container Dimensions 2024-10-14.pdf' %}'">
+                            <img src="{% static "image/info/Container Dimensions.jpg" %}" class="img-fluid"
+                                 alt="Cargo Weight">
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <button class="btn w-75 h-auto fw-bold my-2"
+                                onclick="window.location.href='{% static 'files/Cargo Weights 2024-10-10.pdf' %}'">
+                            <img src="{% static "image/info/Cargo Weight.jpg" %}" class="img-fluid" alt="Cargo Weight">
+                        </button>
+                    </div>
                 </div>
-        </div>
+            </div>
     </section>
 
     <section class="py-5" id="holidays">
         <h1 class="text-center text-danger">Holiday List</h1>
 
-        <div class="d-flex flex-wrap justify-content-center" id="month-selector"> </div>
+        <div class="d-flex flex-wrap justify-content-center" id="month-selector"></div>
         <div class="container" id="holiday-container">
 
         </div>
