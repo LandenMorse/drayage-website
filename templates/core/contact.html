@@ -2,54 +2,56 @@
 {% load crispy_forms_tags %}
 {% crispy email_form email_form.helper %}
 
+{% block title %}Contact Us{% endblock %}
+{% block meta_description %}Contact us at Acme Drayage, the best in the intermodal drayage industry.{% endblock %}
+{% block meta_title %}Acme Drayage | Contact Us{% endblock %}
+
 {% block extrastyle %}
     .form-control {
-        background-color: gray;
-        border: 1px solid red;
+    background-color: gray;
+    border: 1px solid red;
     }
-    
+
     .form-control:focus {
-        background-color: lightgray;
+    background-color: lightgray;
     }
     .form-control:hover {
-        background-color: darkgray;
+    background-color: darkgray;
     }
-    
+
     .g-recaptcha {
-        background: none !important;
-        border: none !important;
+    background: none !important;
+    border: none !important;
     }
-    
+
     .g-recaptcha {
-        
+
     }
 {% endblock %}
 {% block content %}
-	    <section class="mt-5 mb-3">
+    <section class="mt-5 mb-3">
         <div class="jumbotron text-center">
             <h1 class="display-4 text-uppercase">Contact Us</h1>
             <hr class="my-4">
         </div>
     </section>
-    
-    <div class="container">
-    <div class="row">
-        <div class="col-md-6 mt-3">
-            <h4><span class="text-danger">Phone:</span> (555) 555-0100</h4>
-            <h4><span class="text-danger">Normal Office Hours:</span> 0600-1700 M-F</h4>
-            <h5>123 Example St, Anytown, California 90000, United States</h5>
-            <h5 class="text-muted">For rates and other information, please send us a message using the form on this page. Thank you.</h5>
-        </div>
-        
-        <div class="col-md-6 mt-3">
-            <h2 class="text-center">Send us a message!</h2>
-            <form method="POST">
-                {% csrf_token %}
-                {{ form|crispy }}
-                <button type="submit" class="btn btn-danger w-100">Send</button>
-            </form>
-        </div>
 
-    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mt-3">
+                <h4><span class="text-danger">Phone:</span> (555) 555-0100</h4>
+                <h4><span class="text-danger">Normal Office Hours:</span> <span style="white-space: nowrap">0600-1700 M-F</span>
+                </h4>
+                <h4>123 Example St<br>Anytown, CA 90000</h4>
+            </div>
+
+            <div class="col-md-6 mt-3 text-center">
+                <h2>Send us an Email</h2>
+                <h5 class="text-muted">For rates and other information, please send us a message using the button on
+                    this page. Thank you.</h5>
+                <a class="btn btn-danger btn-lg w-100" href="mailto:sales@example.com">Contact Us!</a>
+            </div>
+
+        </div>
     </div>
 {% endblock %}

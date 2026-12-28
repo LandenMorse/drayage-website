@@ -26,10 +26,7 @@ jobs:
       RECAPTCHA_PUBLIC_KEY: unused-in-demo
       RECAPTCHA_PRIVATE_KEY: unused-in-demo
     steps:
-      # The site is built from this branch, which is ahead of main.
       - uses: actions/checkout@v7
-        with:
-          ref: digital-ocean-production
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"

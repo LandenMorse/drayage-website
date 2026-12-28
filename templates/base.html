@@ -2,17 +2,89 @@
 {% load static %}
 <html lang="en">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Title</title>
+    <title>{% block title %}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{% endblock %}">
+    <meta property="og:title" content="{% block meta_title %}{% endblock %}">
+    <meta property="og:description"
+          content="Acme Drayage provides dependable intermodal drayage services.">
+    <meta property="og:image" content="{% static 'image/about.jpg' %}">
+    <meta property="og:url" content="https://example.com">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" crossorigin="anonymous"></script>
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
-        crossorigin="anonymous"></script>
-<script src="https://momentjs.com/downloads/moment.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bs5-lightbox@1.8.3/dist/index.bundle.min.js"></script>
+            crossorigin="anonymous"></script>
+    <script src="https://momentjs.com/downloads/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bs5-lightbox@1.8.3/dist/index.bundle.min.js"></script>
+
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "name": "Acme Drayage Company",
+          "url": "{{ request.build_absolute_uri }}",
+  "logo": "{% static 'image/logo.webp' %}",
+  "image": "{% static 'image/about.jpg' %}",
+  "description": "Reliable drayage services specializing in container transport, intermodal logistics, and freight hauling.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 Example St",
+    "addressLocality": "Anytown",
+    "addressRegion": "CA",
+    "postalCode": "90000",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "0.0",
+    "longitude": "0.0"
+  },
+  "telephone": "+1-555-555-0100",
+  "openingHours": "Mo-Fr 07:00-17:00",
+  "serviceArea": {
+    "@type": "GeoShape",
+    "addressCountry": "US"
+  },
+  "sameAs": [
+    "https://www.facebook.com/acmedrayage/",
+    "https://www.linkedin.com/company/acmedrayage/",
+    "https://www.instagram.com/acmedrayage/"
+  ],
+  "department": [
+    {
+      "@type": "Transportation",
+      "name": "Container Drayage",
+      "description": "Transport of shipping containers from ports to warehouses or rail yards."
+    },
+    {
+      "@type": "Transportation",
+      "name": "Intermodal Logistics",
+      "description": "Efficient intermodal transportation solutions for freight shipping."
+    },
+    {
+      "@type": "Transportation",
+      "name": "Freight Hauling",
+      "description": "Full truckload (FTL) and less-than-truckload (LTL) freight services."
+    }
+  ]
+}
+    </script>
 </head>
 
 <style>
@@ -58,7 +130,7 @@
         box-sizing: border-box;
     }
 
-    .truck { 
+    .truck {
         width: 200px; /* size of the truck */
         height: 45px; /* height of the truck */
         background-image: url('{% static 'image/truck.png' %}'); /* replace with your truck image */
@@ -67,17 +139,17 @@
         bottom: auto;
         animation: drive 8s linear;
     }
-    
+
     .animationEnd {
         opacity: 0;
     }
-    
+
     @media (max-width: 768px) {
         .custom-video-container {
             max-width: 90%; /* On smaller screens, make the iframe take up more width */
         }
     }
-    
+
     @keyframes drive {
         0% {
             left: -150px; /* start off-screen on the left */
@@ -87,15 +159,16 @@
         }
     }
 
-  
+
     {% block extrastyle %}
     {% endblock %}
-    
+
 </style>
 
 <body class="text-light">
 <nav class="navbar navbar-dark navbar-expand-lg bg-dark sticky-top">
-    <a class="navbar-brand" href="{% url 'home' %}"><img src="{% static 'image/logo.webp' %}" alt="Logo" class="img-fluid"></a>
+    <a class="navbar-brand" href="{% url 'home' %}"><img src="{% static 'image/logo.webp' %}" alt="Logo"
+                                                         class="img-fluid"></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
             aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -127,9 +200,9 @@
                        href="{% url 'portal' %}">CUSTOMER PORTAL</a></h4>
             </li>
             <li class="nav-item">
-                    <h4><a class="nav-link fw-light {% if request.path == '/contact/' %}active{% endif %}"
-                           href="{% url 'contact' %}">CONTACT US</a></h4>
-                </li>
+                <h4><a class="nav-link fw-light {% if request.path == '/contact/' %}active{% endif %}"
+                       href="{% url 'contact' %}">CONTACT US</a></h4>
+            </li>
 
         </ul>
     </div>
@@ -145,14 +218,6 @@
     {% block content %}
     {% endblock %}
 </main>
-
-<div class="d-flex row bg-danger">
-    <div class="col-12 justify-content-center">
-        <h1 class="text-center text-uppercase fs-1">Official trucking logistics partner of Example University</h1>
-    </div>
-</div>
-
-
 <footer class="bg-dark text-center text-light py-4">
     <div class="container">
         <!-- Social Icons -->
@@ -179,7 +244,7 @@
         <nav class="d-flex flex-wrap justify-content-center mb-4">
             <a href="{% url 'home' %}" class="text-danger text-decoration-none mx-2 mb-2">Home</a>
             <a href="{% url 'about' %}" class="text-danger text-decoration-none mx-2 mb-2">About Us</a>
-            <a href="{% url  'services'%}" class="text-danger text-decoration-none mx-2 mb-2">Services</a>
+            <a href="{% url 'services' %}" class="text-danger text-decoration-none mx-2 mb-2">Services</a>
             <a href="{% url 'info' %}" class="text-danger text-decoration-none mx-2 mb-2">Useful Info</a>
             <a href="{% url 'portal' %}" class="text-danger text-decoration-none mx-2 mb-2">Customer Portal</a>
             <a href="{% url 'reviews' %}" class="text-danger text-decoration-none mx-2 mb-2">Reviews</a>

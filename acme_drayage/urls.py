@@ -18,9 +18,17 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
+from django.contrib.sitemaps.views import sitemap
+from utils.sitemaps import StaticViewSitemap, InfoSiteMap, ReviewSiteMap
 
+sitemaps = {
+    'static' : StaticViewSitemap(),
+    'info' : InfoSiteMap(),
+    'reviews' : ReviewSiteMap()
+}
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('core.urls')),
     path('api/', include('api.urls')),
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemaps'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
