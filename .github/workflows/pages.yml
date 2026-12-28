@@ -1,0 +1,44 @@
+name: Publish demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * 1" # weekly, so past holidays drop off
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      DJANGO_SETTINGS_MODULE: acme_drayage.settings.development
+      RECAPTCHA_PUBLIC_KEY: unused-in-demo
+      RECAPTCHA_PRIVATE_KEY: unused-in-demo
+    steps:
+      # The site is built from this branch, which is ahead of main.
+      - uses: actions/checkout@v7
+        with:
+          ref: digital-ocean-production
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python manage.py migrate
+      - run: python manage.py seed_demo
+      - run: python manage.py export_static _site --host "${{ github.repository_owner }}.github.io" --base "/${{ github.event.repository.name }}"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
